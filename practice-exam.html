@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Take a timed Claude Certified Architect – Foundations practice exam or study by domain. Review each answer with its explanation and sources.">
+  <title>Practice exam | Claude Certified Architect – Foundations</title>
+  <script src="./site.js"></script>
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./practice-exam.css">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script src="./practice-exam-data.js" defer></script>
+  <script src="./practice-exam-core.js" defer></script>
+  <script src="./practice-exam.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content" data-i18n="skip">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="./index.html"><span class="brand-mark">CCA-F</span><span><span class="brand-name">Claude Certified Architect</span><span class="brand-sub" data-i18n="group">Study group</span></span></a>
+    <nav class="site-nav" aria-label="Main navigation" data-i18n-label="navLabel">
+      <a href="./index.html" data-i18n="overview">Overview</a>
+      <a href="./practice-exam.html" aria-current="page" data-i18n="examNav">Practice exam</a>
+      <a href="./resources.html" data-i18n="resources">Resources</a>
+    </nav>
+    <div class="preferences">
+      <button id="language-toggle" class="icon-button" type="button" aria-label="Bytt til norsk">NO</button>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch theme">☾</button>
+    </div>
+  </div></header>
+  <div id="exam-hero" class="hero compact-hero">
+    <div class="wrap">
+      <span class="eyebrow">CLAUDE CERTIFIED ARCHITECT · CCAR-F</span>
+      <h1 data-i18n="examNav">Practice exam</h1>
+      <p class="hero-description" data-i18n="examIntro">Work through production scenarios in a timed exam or get feedback as you go in study mode.</p>
+      <p class="hero-description" data-i18n="examCalibration">These are independent practice questions for the published objectives. Difficulty may differ from the certification exam.</p>
+    </div>
+  </div>
+  <main id="content" class="wrap exam-main">
+    <p id="exam-storage" class="exam-notice small" data-i18n="storageBlocked" role="status" hidden></p>
+    <p id="invalid-result" class="exam-notice small" data-i18n="examBadShare" role="alert" hidden></p>
+    <section id="exam-setup" aria-labelledby="setup-title" hidden>
+      <div id="saved-attempt" class="exam-notice resume-row" hidden>
+        <span id="saved-attempt-summary"></span>
+        <button id="resume-attempt" class="button" type="button"></button>
+      </div>
+      <form id="exam-form" class="exam-layout">
+        <section class="exam-card">
+          <h2 id="setup-title" tabindex="-1" data-i18n="examSetup">Set up your attempt</h2>
+          <fieldset class="exam-fieldset">
+            <legend data-i18n="examDomains">Domains to include</legend>
+            <div class="exam-domains" id="exam-domains"></div>
+          </fieldset>
+          <label class="exam-check exam-filter"><input type="checkbox" id="skip-correct"> <span data-i18n="examSkipCorrect">Skip questions I’ve answered correctly</span></label>
+          <p id="exam-pool" class="small exam-muted" role="status"></p>
+        </section>
+        <section class="exam-card exam-settings" aria-labelledby="settings-title">
+          <h2 id="settings-title" data-i18n="examSettings">Exam settings</h2>
+          <label class="field" for="exam-mode"><span data-i18n="examMode">Mode</span>
+            <select id="exam-mode" aria-describedby="mode-help">
+              <option value="exam" data-i18n="examTimedMode">Exam · feedback after submitting</option>
+              <option value="practice" data-i18n="examStudyMode">Study · check each answer</option>
+            </select>
+          </label>
+          <p id="mode-help" class="small exam-muted"></p>
+          <div class="exam-numbers">
+            <label class="field" for="exam-count"><span data-i18n="examCount">Questions</span><input id="exam-count" type="number" value="60" min="1" required></label>
+            <label class="field" for="exam-minutes"><span data-i18n="examMinutes">Time limit (min)</span><input id="exam-minutes" type="number" min="0" max="1440" value="120" required aria-describedby="exam-timer-hint"></label>
+          </div>
+          <div class="exam-number-actions">
+            <button class="text-button" id="exam-all" type="button" data-i18n="examUseAll">Use all available</button>
+            <span id="exam-timer-hint" class="small exam-muted" data-i18n="examNoLimit">0 for untimed</span>
+          </div>
+          <label class="exam-check"><input id="exam-random" type="checkbox" checked> <span data-i18n="examRandom">Random selection and order</span></label>
+          <button id="start-exam" class="button primary exam-start" type="submit"><span data-i18n="examStart">Start exam</span><span aria-hidden="true">→</span></button>
+        </section>
+      </form>
+      <div class="exam-sources small">
+        <span data-i18n="examBasis">Question coverage and further practice</span>
+        <a href="https://www.certprep.academy/questions" target="_blank" rel="noopener noreferrer">CertPrep Academy ↗</a>
+        <a href="https://github.com/hculap/claude-certified-architect-practice-exam/blob/main/questions/ccar-f.md" target="_blank" rel="noopener noreferrer">Szymon Paluch ↗</a>
+        <a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf#page=28" target="_blank" rel="noopener noreferrer" data-i18n="examOfficialSamples">Official sample questions ↗</a>
+      </div>
+    </section>
+    <section id="exam-attempt" aria-labelledby="attempt-title" hidden>
+      <div class="exam-card exam-toolbar">
+        <div>
+          <h1 id="attempt-title" class="exam-view-title" tabindex="-1">Exam in progress</h1>
+          <p class="small exam-muted" id="attempt-progress"></p>
+        </div>
+        <div id="exam-timer" class="exam-timer">
+          <span class="small" data-i18n="examTimeRemaining">Time remaining</span>
+          <strong id="exam-time" role="timer" aria-live="off"></strong>
+        </div>
+        <div class="actions">
+          <button id="preview-exam" class="button" type="button" aria-haspopup="dialog" data-i18n="examPreview">Preview score</button>
+          <button id="finish-exam" class="button primary" type="button" aria-haspopup="dialog" data-i18n="examFinish">Finish</button>
+        </div>
+      </div>
+      <div class="exam-layout exam-layout-attempt">
+        <article class="exam-card exam-question" aria-labelledby="question-prompt">
+          <div class="exam-question-meta" id="question-meta"></div>
+          <h2 id="question-prompt" tabindex="-1" lang="en" translate="no"></h2>
+          <fieldset class="exam-fieldset exam-choices" aria-describedby="question-help">
+            <legend class="exam-sr-only" data-i18n="examAnswers">Answer choices</legend>
+            <p id="question-help" class="small exam-muted"></p>
+            <div id="question-options" lang="en" translate="no"></div>
+          </fieldset>
+          <div class="exam-answer-actions">
+            <label class="exam-check"><input id="exam-flag" type="checkbox"> <span data-i18n="examFlag">Mark for review</span></label>
+            <div class="actions">
+              <button id="clear-answer" type="button" class="button" data-i18n="examClear">Clear</button>
+              <button id="check-answer" type="button" class="button primary" data-i18n="examCheck">Check answer</button>
+            </div>
+          </div>
+          <section id="exam-feedback" class="exam-feedback" aria-live="polite" hidden></section>
+          <div class="exam-pagination">
+            <button id="exam-prev" class="button" type="button"><span aria-hidden="true">←</span><span data-i18n="examPrevious">Previous</span></button>
+            <span id="exam-position" class="small exam-muted"></span>
+            <button id="exam-next" class="button" type="button"><span data-i18n="examNext">Next</span><span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <aside class="exam-card exam-map" aria-labelledby="map-title">
+          <h2 id="map-title" data-i18n="examCount">Questions</h2>
+          <p class="small exam-muted" data-i18n="examMapHint">Filled means answered. Red means checked and incorrect. A dot marks other questions for review.</p>
+          <nav id="exam-map" class="exam-map-grid" aria-label="Question navigation" data-i18n-label="examMapLabel"></nav>
+          <p class="small exam-muted" data-i18n="examAutosave">Answers save in this browser. A timed attempt keeps counting when you leave.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="exam-results" aria-labelledby="results-title" hidden>
+      <div class="exam-card exam-results-top">
+        <div class="exam-toolbar">
+          <div>
+            <h1 id="results-title" class="exam-view-title" tabindex="-1" data-i18n="examResults">Exam results</h1>
+            <p id="results-status" class="small exam-muted"></p>
+          </div>
+          <div class="actions">
+            <button id="share-exam" class="button" type="button" aria-haspopup="dialog" data-i18n="examShare">Share results</button>
+            <button id="new-exam" class="button primary" type="button" data-i18n="examNew">New attempt</button>
+          </div>
+        </div>
+        <div id="results-stats" class="exam-score"></div>
+        <h2 data-i18n="examByDomain">Results by domain</h2>
+        <div id="domain-results" class="exam-breakdown"></div>
+        <details class="exam-objectives">
+          <summary data-i18n="examByObjective">Results by learning objective</summary>
+          <div id="objective-results" class="exam-breakdown"></div>
+        </details>
+      </div>
+      <div class="exam-review-heading">
+        <h2 data-i18n="examReview">Review your answers</h2>
+        <label class="field" for="exam-review-filter"><span data-i18n="examShow">Show</span>
+          <select id="exam-review-filter">
+            <option value="all" data-i18n="examAllAnswers">All questions</option>
+            <option value="missed" data-i18n="examMissed">Incorrect and unanswered</option>
+            <option value="flags" data-i18n="examFlagged">Marked for review</option>
+          </select>
+        </label>
+      </div>
+      <div id="exam-review-list" class="exam-review-list"></div>
+    </section>
+    <noscript><p data-i18n="examNoScript">Enable JavaScript to take the practice exam.</p></noscript>
+  </main>
+  <dialog id="exam-confirm" aria-labelledby="confirm-title" aria-describedby="confirm-summary">
+    <h2 id="confirm-title" data-i18n="examConfirmTitle">Submit this attempt?</h2>
+    <p id="confirm-summary"></p>
+    <form class="actions" method="dialog">
+      <button class="button" type="submit" value="continue" autofocus data-i18n="examContinue">Keep working</button>
+      <button id="submit-exam" class="button primary" type="button" data-i18n="examSubmit">Submit exam</button>
+    </form>
+  </dialog>
+  <dialog id="exam-preview" class="exam-dialog-wide" aria-labelledby="preview-title">
+    <h2 id="preview-title" data-i18n="examPreview">Preview score</h2>
+    <p class="small exam-muted" data-i18n="examPreviewNote">Only answered questions count in this preview.</p>
+    <div id="preview-stats" class="exam-score"></div>
+    <div id="preview-domains" class="exam-breakdown"></div>
+    <form class="actions" method="dialog">
+      <button class="button primary" type="submit" autofocus data-i18n="examContinue">Keep working</button>
+    </form>
+  </dialog>
+  <dialog id="exam-replace" aria-labelledby="replace-title" aria-describedby="replace-note">
+    <h2 id="replace-title" data-i18n="examReplaceTitle">Start a new attempt?</h2>
+    <p id="replace-note" data-i18n="examReplaceNote">Starting over replaces the in-progress attempt saved in this browser.</p>
+    <form class="actions" method="dialog">
+      <button class="button" type="submit" autofocus data-i18n="cancel">Cancel</button>
+      <button id="replace-exam" class="button primary" type="button" data-i18n="examStart">Start exam</button>
+    </form>
+  </dialog>
+  <dialog id="exam-share" class="exam-dialog-wide" aria-labelledby="share-title">
+    <h2 id="share-title" data-i18n="examShare">Share results</h2>
+    <p id="share-note" class="small exam-muted" data-i18n="examShareNote">Anyone with the link can view these answers and review marks.</p>
+    <p id="share-local" class="small exam-muted" data-i18n="examShareLocal" hidden>Open the published site to create a link others can use.</p>
+    <label class="field" for="result-link"><span data-i18n="examLink">Result link</span><input id="result-link" type="url" readonly></label>
+    <p id="share-status" class="small" role="status"></p>
+    <form class="actions" method="dialog">
+      <button class="button" type="submit" data-i18n="examClose">Close</button>
+      <button id="copy-result" class="button primary" type="button" data-i18n="examCopy">Copy link</button>
+    </form>
+  </dialog>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <span data-i18n="footer">Independent study material. Not affiliated with or endorsed by Anthropic.</span>
+    <span data-i18n="footerNote">Your progress stays in this browser.</span>
+  </div></footer>
+</body>
+</html>
